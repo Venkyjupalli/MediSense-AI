@@ -1,24 +1,26 @@
-# 🏥 AI Health Symptom Predictor System
+# 🏥 MediSense-AI
 
-A modern, full-stack AI-powered Health Symptom Predictor System web application built with React, TypeScript, and OpenAI integration. The system allows users to analyze symptoms, get real-world AI health predictions, book appointments, and consult with healthcare professionals — all through a clean and responsive interface.
+A modern, full-stack AI-powered health symptom prediction web application built with React, TypeScript, and OpenAI integration. The system allows users to analyze symptoms, get real-world AI health predictions, book appointments, and consult with healthcare professionals — all through a clean and responsive interface.
 
----
+**🔗 Live Demo:** [medi-sense-ai-health-predictor.vercel.app](https://medi-sense-ai-health-predictor.vercel.app/)
 
 ## 📋 Table of Contents
 
 - [About the Project](#about-the-project)
 - [Features](#features)
+- [Screenshots](#-screenshots)
 - [AI Integration](#ai-integration)
 - [Project Structure](#project-structure)
 - [Tech Stack](#tech-stack)
 - [How to Run](#how-to-run)
+- [Deployment](#-deployment)
 - [How the AI Works](#how-the-ai-works)
   
 ---
 
 ## 📌 About the Project
 
-**AI Health Symptom Predictor System** is a production-grade full-stack healthcare application built using **React + TypeScript** on the frontend and a **Node.js + TypeScript API server** on the backend. The system integrates **OpenAI** to deliver real-world accurate health predictions, symptom analysis, medicine recommendations, and doctor consultation guidance.
+**MediSense-AI** is a production-grade full-stack healthcare application built using **React + TypeScript** on the frontend and a **Node.js + TypeScript API server** on the backend. The system integrates **OpenAI** to deliver real-world accurate health predictions, symptom analysis, medicine recommendations, and doctor consultation guidance.
 
 The project follows a modern monorepo architecture with separate packages for the API server, health predictor frontend, database layer, OpenAI integrations, shared libraries, and UI components — making it highly scalable and maintainable.
 
@@ -206,11 +208,6 @@ pnpm dev
 ```
 API server will start at `http://localhost:3000`
 
-### Method 4 — Using Replit
-1. Open the project in **Replit**
-2. Click the **Run** button
-3. The app will automatically start on the Replit URL
-
 ---
 
 ## 🚀 Deployment
@@ -227,6 +224,7 @@ A `render.yaml` Blueprint is included at the repo root. In the Render dashboard,
 ### Frontend → Vercel
 In the Vercel project settings, set **Root Directory** to `artifacts/health-predictor`. `vercel.json` in that directory declares the build/install commands; Vercel automatically installs from the repo root when it detects `pnpm-workspace.yaml` above the root directory.
 - **Required env var:** `VITE_API_BASE_URL` — set this to your deployed Render API's URL (e.g. `https://medisense-api.onrender.com`) **before** building. Without it, the deployed frontend will call its own domain instead of the API and every request will fail. See `artifacts/health-predictor/.env.example`.
+- **Currently deployed at:** [medi-sense-ai-health-predictor.vercel.app](https://medi-sense-ai-health-predictor.vercel.app/)
 
 ---
 
