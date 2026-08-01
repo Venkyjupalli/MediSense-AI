@@ -1,0 +1,36 @@
+# Render Blueprint for the MediSense AI API server.
+# https://render.com/docs/blueprint-spec
+#
+# This repo is a pnpm workspace monorepo — Render's zero-config detection
+# doesn't know which package to build/start, so this file spells it out
+# explicitly. (There was previously no render.yaml at all; only Replit's
+# artifact.toml files existed, which Render does not read.)
+#
+# To use: in the Render dashboard, create a new Blueprint pointing at this
+# repo, or import this file directly when creating the service.
+services:
+  - type: web
+    name: medisense-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: .
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @workspace/api-server run build
+    startCommand: node --enable-source-maps artifacts/api-server/dist/index.mjs
+    healthCheckPath: /api/healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      # Set these in the Render dashboard (do not commit real values):
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: AI_INTEGRATIONS_OPENAI_API_KEY
+        sync: false
+      - key: AI_INTEGRATIONS_OPENAI_BASE_URL
+        value: https://api.groq.com/openai/v1

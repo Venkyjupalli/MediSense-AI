@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AI Health Predictor"
+version = "1.0.0"
+id = "artifacts/health-predictor"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18531
+
+[services.development]
+run = "pnpm --filter @workspace/health-predictor run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/health-predictor", "run", "build" ]
+publicDir = "artifacts/health-predictor/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18531"
+BASE_PATH = "/"
